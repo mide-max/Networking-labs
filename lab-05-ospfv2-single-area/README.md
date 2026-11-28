@@ -85,7 +85,7 @@ This lab implements a redundant 5-router Single-Area OSPFv2 ring topology in Cis
 ![Primary Path Ping and Traceroute](./screenshots/05-normal-path-traceroute.png)
 
 ### 6. Failover Convergence (`ping -t` Recovery & TTL Shift)
-![Failover Continuous Ping](./screenshots/06-failover-convergence 2.png)
+![Failover Continuous Ping](./screenshots/07-failover-convergence.png)
 
 ### 7. Backup Path Verification (`tracert` via R5 → R4 → R3)
 ![Failover Backup Path Traceroute](./screenshots/06-failover-convergence.png)
