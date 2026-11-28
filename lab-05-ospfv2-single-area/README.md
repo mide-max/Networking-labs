@@ -70,22 +70,26 @@ This lab implements a redundant 5-router Single-Area OSPFv2 ring topology in Cis
 ## Screenshots
 
 ### 1. Network Topology
-![Network Topology](./screenshots/01-topology.png)
+![Network Topology](./screenshots/01-topology-diagram.png)
 
 ### 2. OSPF Neighbor Adjacencies & Routing Table
-![OSPF Neighbors and Routes](./screenshots/02-ospf-neighbors-routes.png)
+![OSPF Neighbors and Routes](./screenshots/02-ospf-neighbors-and-routes.png)
 
 ### 3. OSPF Passive Interface Hardening
-![OSPF Passive Interface](./screenshots/03-ospf-passive-interface.png)
+![OSPF Passive Interface](./screenshots/03-ospf-security-hardening.png)
 
 ### 4. Local DHCP Server Leases
-![DHCP Verification](./screenshots/04-dhcp-verification.png)
+![DHCP Verification](./screenshots/04-dhcp-leases.png)
 
 ### 5. Primary Path Reachability (`ping` & `tracert`)
-![Primary Path Ping and Traceroute](./screenshots/05-primary-path-ping-tracert.png)
+![Primary Path Ping and Traceroute](./screenshots/05-normal-path-traceroute.png)
 
-### 6. Link Failover & Convergence Verification
-![Failover Convergence](./screenshots/06-failover-convergence.png)
+### 6. Failover Convergence (`ping -t` Recovery & TTL Shift)
+![Failover Continuous Ping](./screenshots/06-failover-convergence 2.png)
+
+### 7. Backup Path Verification (`tracert` via R5 → R4 → R3)
+![Failover Backup Path Traceroute](./screenshots/06-failover-convergence.png)
+
 
 ## Design Notes / Known Trade-offs
 - **Packet Tracer Timer Limitation vs. Sub-Second Fast Hellos:** Cisco IOS on physical hardware supports sub-second OSPF failure detection via `ip ospf dead-interval minimal hello-multiplier 4` (250ms Hellos / 1s Dead). Because Packet Tracer's simulated IOS parser restricts OSPF timers to whole-second integers, `hello-interval 1` and `dead-interval 3` were implemented as the fastest supported convergence timers.
