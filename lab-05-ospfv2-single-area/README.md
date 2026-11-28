@@ -67,6 +67,26 @@ This lab implements a redundant 5-router Single-Area OSPFv2 ring topology in Cis
 | `ping` & `tracert` (PC1 → PC3) | End-to-end reachability verified across the primary path (`192.168.1.1` → `10.0.12.2` → `10.0.23.2` → `192.168.3.11`). |
 | Link Failover (`R1 G0/1 shutdown`) | Continuous ping from PC1 to PC3 recovers within ~1–3 seconds; `tracert` confirms automatic rerouting via `R1 → R5 → R4 → R3`. |
 
+## Screenshots
+
+### 1. Network Topology
+![Network Topology](./screenshots/01-topology.png)
+
+### 2. OSPF Neighbor Adjacencies & Routing Table
+![OSPF Neighbors and Routes](./screenshots/02-ospf-neighbors-routes.png)
+
+### 3. OSPF Passive Interface Hardening
+![OSPF Passive Interface](./screenshots/03-ospf-passive-interface.png)
+
+### 4. Local DHCP Server Leases
+![DHCP Verification](./screenshots/04-dhcp-verification.png)
+
+### 5. Primary Path Reachability (`ping` & `tracert`)
+![Primary Path Ping and Traceroute](./screenshots/05-primary-path-ping-tracert.png)
+
+### 6. Link Failover & Convergence Verification
+![Failover Convergence](./screenshots/06-failover-convergence.png)
+
 ## Design Notes / Known Trade-offs
 - **Packet Tracer Timer Limitation vs. Sub-Second Fast Hellos:** Cisco IOS on physical hardware supports sub-second OSPF failure detection via `ip ospf dead-interval minimal hello-multiplier 4` (250ms Hellos / 1s Dead). Because Packet Tracer's simulated IOS parser restricts OSPF timers to whole-second integers, `hello-interval 1` and `dead-interval 3` were implemented as the fastest supported convergence timers.
 - **Single-Area Scalability Trade-off:** Placing all 5 routers in Area 0 keeps LSDB synchronization simple and enables optimal shortest-path routing across the ring, though scaling beyond ~50 routers in production would require migrating to Multi-Area OSPF to bound SPF recalculations.
