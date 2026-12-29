@@ -1,0 +1,39 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R2
+!
+interface GigabitEthernet0/0
+ description Branch_LAN_Gateway
+ ip address 192.168.20.1 255.255.255.0
+ duplex auto
+ speed auto
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Primary_WAN_Link_to_R1
+ ip address 10.1.12.2 255.255.255.252
+ duplex auto
+ speed auto
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description Backup_WAN_Link_to_R3
+ ip address 10.1.32.2 255.255.255.252
+ duplex auto
+ speed auto
+ no shutdown
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.1.12.1
+ip route 0.0.0.0 0.0.0.0 10.1.32.1 5
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+!
+end
