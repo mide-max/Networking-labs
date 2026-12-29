@@ -76,7 +76,7 @@ In this design, Headquarters (**R1**) serves as the central WAN hub for a remote
 ## Screenshots
 
 ### 1. Network Topology
-![Topology Diagram](screenshots/01-topology-overview.png)
+![Topology Diagram](screenshots/01-topology-overview..png)
 
 ### 2. R1 Primary Routing Table (`AD = 1`)
 ![R1 Primary Routing Table](screenshots/02-r1-routing-table-primary.png)
